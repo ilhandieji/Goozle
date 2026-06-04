@@ -1,21 +1,123 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Goozle — a minimalist Google clone, just for fun." />
+    <title>Goozle</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="main">
-        <img class="logo-img" src="Photos/google.png" />
-        
-        <form action="https://www.google.com/search" method="get">
-            <input class="search-input" type="text" name="q" />
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="clock" id="clock" aria-live="off"></span>
+        </div>
+        <div class="topbar-right">
+            <a class="topbar-link" href="https://mail.google.com" target="_blank" rel="noopener">Mail</a>
+            <a class="topbar-link" href="https://images.google.com" target="_blank" rel="noopener">Images</a>
+            <button class="theme-toggle" id="themeToggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" fill="currentColor" />
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                        <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                        <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+                    </g>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+        <p class="greeting" id="greeting"></p>
+
+        <!-- Animated Goozle wordmark -->
+        <h1 class="logo" aria-label="Goozle">
+            <span class="c-blue">G</span><span class="c-red">o</span><span class="c-yellow">o</span><span class="c-blue">z</span><span class="c-green">l</span><span class="c-red">e</span>
+        </h1>
+
+        <!-- Search source tabs -->
+        <nav class="source-tabs" id="sourceTabs" aria-label="Search source">
+            <button class="source-tab is-active" data-source="search" type="button">Web</button>
+            <button class="source-tab" data-source="isch" type="button">Images</button>
+            <button class="source-tab" data-source="vid" type="button">Videos</button>
+            <button class="source-tab" data-source="nws" type="button">News</button>
+        </nav>
+
+        <form class="search" id="searchForm" autocomplete="off" role="search">
+            <div class="search-box" id="searchBox">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" />
+                </svg>
+                <input class="search-input" id="searchInput" type="text" name="q" placeholder="Search Goozle or type a URL" aria-label="Search" aria-expanded="false" aria-controls="suggestions" />
+                <button class="icon-btn voice-btn" id="voiceBtn" type="button" title="Search by voice" aria-label="Search by voice">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" />
+                        <path fill="currentColor" d="M17 11a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
+                    </svg>
+                </button>
+                <button class="icon-btn clear-btn" id="clearBtn" type="button" title="Clear" aria-label="Clear search" hidden>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+
+            <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+
             <div class="btn-wrapper">
-                <button class="btn" type="submit">Google Search</button>
-                <button class="btn"><a href="iran.html">I'm Feeling Lucky😂</a></button>
+                <button class="btn" id="searchBtn" type="submit">Goozle Search</button>
+                <button class="btn" id="luckyBtn" type="button">I'm Feeling Lucky 😂</button>
             </div>
         </form>
-        
-        <p class="privacy"><a href="privacy.html">Privacy Policy</a></p>
-    </div>
+
+        <!-- Recent searches -->
+        <section class="recent" id="recent" hidden>
+            <div class="recent-head">
+                <span class="recent-title">Recent</span>
+                <button class="recent-clear" id="recentClear" type="button">Clear all</button>
+            </div>
+            <div class="chips" id="recentChips"></div>
+        </section>
+
+        <!-- Quick links -->
+        <section class="shortcuts" aria-label="Shortcuts">
+            <a class="shortcut" href="https://youtube.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#ff0000">▶</span><span class="shortcut-label">YouTube</span>
+            </a>
+            <a class="shortcut" href="https://mail.google.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#ea4335">✉</span><span class="shortcut-label">Gmail</span>
+            </a>
+            <a class="shortcut" href="https://maps.google.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#34a853">📍</span><span class="shortcut-label">Maps</span>
+            </a>
+            <a class="shortcut" href="https://github.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#6e5494">⌥</span><span class="shortcut-label">GitHub</span>
+            </a>
+            <a class="shortcut" href="https://translate.google.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#4285f4">文</span><span class="shortcut-label">Translate</span>
+            </a>
+            <a class="shortcut" href="https://drive.google.com" target="_blank" rel="noopener">
+                <span class="shortcut-icon" style="--c:#fbbc05">◗</span><span class="shortcut-label">Drive</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="privacy"><a href="privacy.html">Privacy Policy</a> · Goozle — just for fun 🙂</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
