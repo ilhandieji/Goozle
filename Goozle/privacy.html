@@ -1,9 +1,46 @@
 <!DOCTYPE html>
-
-<html>
-    <head></head>
-    <body>
-        <h1>Nothing to see here</h1>
-        <p>Return <a href="index.html">back to Google.</a></p>
-    </body>    
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Goozle</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .privacy-page {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            gap: 16px;
+            animation: fadeUp .5s ease;
+        }
+        .privacy-page h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .privacy-page p {
+            color: var(--text2);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="privacy-page">
+        <h1>Privacy Policy</h1>
+        <p>Goozle doesn't collect any data. It's just a fun project. Your searches go directly to Google — we don't store anything on our end.</p>
+        <p>Recent searches are saved locally in your browser and never leave your device.</p>
+        <a href="index.html">&larr; Back to Goozle</a>
+    </div>
+    <script>
+        const t = localStorage.getItem('goozle_theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
+            document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+</body>
 </html>
