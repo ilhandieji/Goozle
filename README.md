@@ -1,4 +1,4 @@
-# Goozle 🔎
+# Goozle
 
 A minimalist Google-inspired search page — built purely for fun and learning.
 
@@ -19,9 +19,7 @@ A minimalist Google-inspired search page — built purely for fun and learning.
 ## Run locally
 
 ```bash
-cd Goozle
-python3 -m http.server 8000
-# → open http://localhost:8000
+Simply open the index.html or use a live server
 ```
 
 ## Project structure
