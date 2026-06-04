@@ -139,7 +139,7 @@
         if (!matches.length) { hideSuggestions(); return; }
 
         suggestionsEl.innerHTML = matches.map((m, i) => `
-            <li class="suggestion${i === activeIdx ? ' is-active' : ''}" role="option" data-idx="${i}">
+            <li class="suggestion${i === activeIdx ? ' is-active' : ''}" role="option" data-idx="${i}" data-value="${escapeAttr(m)}">
                 <span class="suggestion-icon">🔍</span> ${escapeHtml(m)}
             </li>`).join('');
         suggestionsEl.hidden = false;
@@ -154,7 +154,7 @@
     suggestionsEl.addEventListener('click', (e) => {
         const li = e.target.closest('.suggestion');
         if (!li) return;
-        searchInput.value = li.textContent.trim();
+        searchInput.value = li.dataset.value;
         hideSuggestions();
         performSearch(searchInput.value);
     });
@@ -174,7 +174,7 @@
             updateActive(items);
         } else if (e.key === 'Enter' && activeIdx >= 0) {
             e.preventDefault();
-            searchInput.value = items[activeIdx].textContent.trim();
+            searchInput.value = items[activeIdx].dataset.value;
             hideSuggestions();
             performSearch(searchInput.value);
         } else if (e.key === 'Escape') {
